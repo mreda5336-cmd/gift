@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little something for you</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;
+       background:#2b1140;color:#fff4f7;font-family:Georgia,serif;padding:24px;box-sizing:border-box;overflow:hidden}
+  h1{font-size:2.2rem;margin:0 0 16px}
+  p{font-size:1.15rem;line-height:1.7;max-width:22rem;margin:0 auto 28px}
+  button{font:inherit;font-size:1.1rem;padding:14px 30px;border:0;border-radius:40px;background:#ff6f91;color:#2b1140;cursor:pointer}
+  #msg[hidden]{display:none}
+  .heart{position:fixed;bottom:-40px;animation:up 4s linear forwards;pointer-events:none}
+  @keyframes up{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+  <h1>I made you something</h1>
+  <div id="msg" hidden>
+    <p>You make ordinary days feel special. I love you. ❤️</p>
+  </div>
+  <button id="btn">Open your gift 🎁</button>
+</main>
+<script>
+  const btn = document.getElementById('btn');
+  btn.onclick = () => {
+    document.getElementById('msg').hidden = false;
+    btn.textContent = 'More hearts 💕';
+    for (let i = 0; i < 30; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = '❤️';
+      h.style.left = Math.random() * 95 + 'vw';
+      h.style.fontSize = 16 + Math.random() * 24 + 'px';
+      h.style.animationDelay = Math.random() * 1.5 + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }
+  };
+</script>
+</body>
+</html>
