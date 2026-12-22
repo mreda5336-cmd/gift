@@ -26,6 +26,14 @@
 <script>
   const btn = document.getElementById('btn');
   btn.onclick = () => {
+    if ('speechSynthesis' in window) {
+      speechSynthesis.cancel();
+      const voice = new SpeechSynthesisUtterance('Saksoka, hello');
+      voice.lang = 'en-US';
+      voice.pitch = 0.3;
+      voice.rate = 0.8;
+      speechSynthesis.speak(voice);
+    }
     document.getElementById('msg').hidden = false;
     btn.textContent = 'More hearts 💕';
     for (let i = 0; i < 30; i++) {
